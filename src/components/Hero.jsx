@@ -310,7 +310,7 @@ export default function Hero({ is404 = false }) {
             className="max-w-2xl"
           >
             <div className="font-mono text-sm tracking-[0.3em] mb-4" style={{ color: 'var(--cyber-accent)' }}>
-              &gt; WELCOME TO MY CYBERSPACE
+              &gt; WELCOME TO MY SPACE
             </div>
 
             <h1 className="font-display text-5xl md:text-7xl font-black leading-none mb-6">
@@ -319,7 +319,7 @@ export default function Hero({ is404 = false }) {
                 data-text="Sohan Gurung"
                 style={{ color: 'var(--cyber-glow)'}}
               >
-                {/* ── CUSTOMIZE: Replace with your name ── */}
+
                 Sohan Gurung
               </span>
               <span className="block text-3xl md:text-4xl font-light mt-2" style={{ color: 'rgba(224,242,254,0.8)' }}>
@@ -328,10 +328,10 @@ export default function Hero({ is404 = false }) {
             </h1>
 
             <p className="font-body text-lg text-blue-200/60 max-w-lg mb-8 leading-relaxed">
-              Building next-generation digital experiences at the intersection of
-              {' '}<span style={{ color: 'var(--cyber-glow)' }}>performance</span>,
-              {' '}<span style={{ color: 'var(--cyber-accent)' }}>creativity</span>, and
-              {' '}<span style={{ color: 'var(--cyber-purple)' }}>innovation</span>.
+              Building,Testing and Creating having fun making
+              {' '}<span style={{ color: 'var(--cyber-glow)' }}>Games</span>,
+              {' '}<span style={{ color: 'var(--cyber-accent)' }}>Websites</span>, and
+              {' '}<span style={{ color: 'var(--cyber-purple)' }}>tools</span>.
             </p>
 
             <div className="flex flex-wrap gap-4">
