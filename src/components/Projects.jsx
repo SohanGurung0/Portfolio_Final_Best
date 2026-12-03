@@ -1,8 +1,8 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 
-// ─── CUSTOMIZE: Replace with your real projects ───────────────
+
 const PROJECTS = [
   {
     id: 1,
@@ -78,22 +78,21 @@ const PROJECTS = [
     githubUrl: 'https://github.com/SohanGurung0/pet-shop',
     stats: { stars: '4', forks: '5', commits: '29' },
     featured: true,
-  }/*,
-  {
-    id: 5,
-    title: 'MATRIX CHAIN',
-    subtitle: 'Blockchain Portfolio Tracker',
+  },{
+    id: 6,
+    title: 'Black Jack',
+    subtitle: 'A online card game',
     description:
-      'Multi-chain portfolio tracker supporting 15+ networks with DeFi positions, NFT gallery, P&L tracking, and tax reporting exports.',
-    tags: ['React', 'TypeScript', 'Ethers.js', 'MongoDB'],
-    color: '#7c3aed',
-    accentColor: '#00d4ff',
-    gradient: 'linear-gradient(135deg, #0d0520 0%, #150a35 50%, #0d0520 100%)',
-    liveUrl: 'https://your-live-demo.com',
-    githubUrl: 'https://github.com/yourusername/matrix-chain',
-    stats: { stars: '540', forks: '92', commits: '478' },
-    featured: false,
-  },*/
+        'A popular card game called black jack',
+    tags: ['React'],
+    color: '#ff2d78',
+    accentColor: '#ff9900',
+    gradient: 'linear-gradient(135deg, #1a0410 0%, #2d0820 50%, #1a0410 100%)',
+    liveUrl: 'https://blackjack.sohangurung0.com.np/',
+    githubUrl: 'https://github.com/SohanGurung0/blackJack21',
+    stats: { stars: '1', forks: '0', commits: '3' },
+    featured: true,
+  }
 ]
 
 // ─── Project card ─────────────────────────────────────────────
@@ -120,17 +119,17 @@ function ProjectCard({ project, index, onSelect }) {
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.12 }}
-      className="relative"
+      transition={{ duration: 0.45, delay: Math.min((index % PROJECTS.length) * 0.06, 0.3) }}
+      className="relative w-[85vw] sm:w-[340px] md:w-[380px] shrink-0 flex"
     >
       <div
         ref={cardRef}
         onMouseEnter={() => setHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="cyber-panel overflow-hidden cursor-pointer group"
+        className="cyber-panel overflow-hidden cursor-pointer group flex flex-col w-full"
         style={{
           transition: 'transform 0.1s ease',
           transformStyle: 'preserve-3d',
@@ -221,7 +220,7 @@ function ProjectCard({ project, index, onSelect }) {
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-6 flex-1 flex flex-col">
           <div className="font-mono text-xs mb-1" style={{ color: `${project.color}88` }}>
             {project.subtitle}
           </div>
@@ -231,7 +230,7 @@ function ProjectCard({ project, index, onSelect }) {
           >
             {project.title}
           </h3>
-          <p className="font-body text-sm leading-relaxed mb-4" style={{ color: 'rgba(224,242,254,0.55)' }}>
+          <p className="font-body text-sm leading-relaxed mb-4 flex-1" style={{ color: 'rgba(224,242,254,0.55)' }}>
             {project.description}
           </p>
 
@@ -356,9 +355,83 @@ function ProjectModal({ project, onClose }) {
 }
 
 // ─── Projects section ─────────────────────────────────────────
+const LOOPED_PROJECTS = [...PROJECTS, ...PROJECTS, ...PROJECTS]
+
 export default function Projects() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 })
   const [selected, setSelected] = useState(null)
+  const scrollRef = useRef(null)
+  const isPausedRef = useRef(false)
+  const manualScrollTimerRef = useRef(null)
+
+  const normalizeScroll = () => {
+    const el = scrollRef.current
+    if (!el) return
+    const singleSetWidth = el.scrollWidth / 3
+    if (singleSetWidth <= 0) return
+
+    if (el.scrollLeft < singleSetWidth * 0.5) {
+      el.scrollLeft += singleSetWidth
+    } else if (el.scrollLeft >= singleSetWidth * 1.5) {
+      el.scrollLeft -= singleSetWidth
+    }
+  }
+
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    el.scrollLeft = el.scrollWidth / 3
+
+    let rafId
+    const step = () => {
+      if (!isPausedRef.current && !selected && scrollRef.current) {
+        const container = scrollRef.current
+        container.scrollLeft += 0.65
+        const singleSetWidth = container.scrollWidth / 3
+        if (singleSetWidth > 0 && container.scrollLeft >= singleSetWidth * 2) {
+          container.scrollLeft -= singleSetWidth
+        }
+      }
+      rafId = requestAnimationFrame(step)
+    }
+
+    rafId = requestAnimationFrame(step)
+    return () => {
+      cancelAnimationFrame(rafId)
+      if (manualScrollTimerRef.current) clearTimeout(manualScrollTimerRef.current)
+    }
+  }, [selected])
+
+  const handleScroll = () => {
+    const el = scrollRef.current
+    if (!el) return
+    const singleSetWidth = el.scrollWidth / 3
+    if (singleSetWidth <= 0) return
+
+    if (el.scrollLeft <= 8 || el.scrollLeft >= singleSetWidth * 2 - 8) {
+      normalizeScroll()
+      return
+    }
+
+    if (manualScrollTimerRef.current) clearTimeout(manualScrollTimerRef.current)
+    manualScrollTimerRef.current = setTimeout(() => {
+      normalizeScroll()
+    }, 150)
+  }
+
+  const scrollByAmount = (direction) => {
+    if (!scrollRef.current) return
+    isPausedRef.current = true
+    scrollRef.current.scrollBy({
+      left: direction * 404,
+      behavior: 'smooth',
+    })
+    if (manualScrollTimerRef.current) clearTimeout(manualScrollTimerRef.current)
+    manualScrollTimerRef.current = setTimeout(() => {
+      normalizeScroll()
+      isPausedRef.current = false
+    }, 650)
+  }
 
   return (
     <section
@@ -403,15 +476,61 @@ export default function Projects() {
           </div>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {PROJECTS.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-              onSelect={setSelected}
-            />
-          ))}
+        <div
+          className="relative"
+          onMouseEnter={() => { isPausedRef.current = true }}
+          onMouseLeave={() => { isPausedRef.current = false }}
+          onTouchStart={() => { isPausedRef.current = true }}
+          onTouchEnd={() => { isPausedRef.current = false }}
+        >
+          <button
+            type="button"
+            onClick={() => scrollByAmount(-1)}
+            className="absolute -left-4 md:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center text-white transition-all hover:scale-110"
+            style={{
+              background: 'rgba(15, 20, 30, 0.85)',
+              border: '1px solid rgba(255, 255, 255, 0.65)',
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.6)',
+              backdropFilter: 'blur(6px)',
+            }}
+            aria-label="Scroll projects left"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollByAmount(1)}
+            className="absolute -right-4 md:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center text-white transition-all hover:scale-110"
+            style={{
+              background: 'rgba(15, 20, 30, 0.85)',
+              border: '1px solid rgba(255, 255, 255, 0.65)',
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.6)',
+              backdropFilter: 'blur(6px)',
+            }}
+            aria-label="Scroll projects right"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex gap-6 overflow-x-auto no-scrollbar pt-4 pb-6 px-2 -mx-2"
+          >
+            {LOOPED_PROJECTS.map((project, i) => (
+              <ProjectCard
+                key={`${project.id}-${i}`}
+                project={project}
+                index={i}
+                onSelect={setSelected}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
