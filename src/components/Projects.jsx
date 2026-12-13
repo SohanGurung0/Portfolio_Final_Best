@@ -7,10 +7,10 @@ const PROJECTS = [
   {
     id: 1,
     title: 'TicTacToe',
-    subtitle: 'Online tictactoe Platform',
+    subtitle: 'Online Tic-Tac-Toe Game',
     description:
-      'Currently working on it to make is a full-stack platform with proper backend integration like auth,login etc ',
-    tags: ['React', 'Java Spring', 'mysql'],
+      'Currently building it into a full-stack platform with backend integration, authentication, and login.',
+    tags: ['React', 'Java Spring', 'MySql'],
     color: '#00d4ff',
     accentColor: '#7c3aed',
     gradient: 'linear-gradient(135deg, #020c1b 0%, #0a1628 50%, #071020 100%)',
@@ -24,7 +24,7 @@ const PROJECTS = [
     title: 'Gokyo bistro',
     subtitle: 'A online platform for a virtual resturant',
     description:
-      ' Right now its only frontend is made backend is in process',
+      ' An online platform for a virtual restaurant, Right now its only frontend is made backend is in process',
     tags: ['React', 'Java', 'SpringBoot'],
     color: '#ff2d78',
     accentColor: '#ff9900',
@@ -39,7 +39,7 @@ const PROJECTS = [
     title: 'Over 7 Under',
     subtitle: 'A web game about guessing higher / lower',
     description:
-        ' A proper online web game for a singer player, they have to guess higher or lower and they win various prizes',
+        'A single-player web game — guess higher or lower to win prizes',
     tags: ['HTML', 'CSS', 'JAVASCRIPT'],
     color: '#00ff88',
     accentColor: '#3776ab',
@@ -54,8 +54,8 @@ const PROJECTS = [
     title: 'Yazhtee',
     subtitle: 'A game of Yazhtee',
     description:
-      'Browser-based web game for two player',
-    tags: ['React', 'Js', 'Css', 'Html'],
+      'Browser-based web game for two players.',
+    tags: ['HTML', 'CSS', 'JAVASCRIPT'],
     color: '#ffd700',
     accentColor: '#ff2d78',
     gradient: 'linear-gradient(135deg, #1a1400 0%, #2d2000 50%, #1a1400 100%)',
@@ -67,14 +67,14 @@ const PROJECTS = [
   {
     id: 5,
     title: 'Paw Furr Ever',
-    subtitle: 'A ecommerce website for pets',
+    subtitle: 'An e-commerce website for pets',
     description:
       'Paw Furr-Ever is a feature-rich, production-ready Java/J2EE web application built for a pet supply store.',
-    tags: ['Java', 'Jarkata EE', 'Tomcat', 'Mysql', 'Maven'],
+    tags: ['Java', 'Jakarta EE', 'Mysql', 'Maven'],
     color: '#00d4ff',
     accentColor: '#7c3aed',
     gradient: 'linear-gradient(135deg, #020c1b 0%, #0a1628 50%, #071020 100%)',
-    liveUrl: 'pet-shop.sohangrg.me',
+    liveUrl: 'https://pet-shop.sohangrg.me',
     githubUrl: 'https://github.com/SohanGurung0/pet-shop',
     stats: { stars: '4', forks: '5', commits: '29' },
     featured: true,
@@ -83,7 +83,7 @@ const PROJECTS = [
     title: 'Black Jack',
     subtitle: 'A online card game',
     description:
-        'A popular card game called black jack',
+        'The classic blackjack card game, playable online',
     tags: ['React'],
     color: '#ff2d78',
     accentColor: '#ff9900',
