@@ -11,6 +11,7 @@ const SKILLS = [
   { name: 'Java', icon: '☕', level: 50, color: '#f89820', category: 'Language' },
   { name: 'Python', icon: '🐍', level: 70, color: '#3776ab', category: 'Language' },
   { name: 'JavaScript', icon: 'JS', level: 65, color: '#f0db4f', category: 'Language' },
+  { name: 'C#', icon: 'C#', level: 50, color: '#68217a', category: 'Language' },
   //{ name: 'TypeScript', icon: 'TS', level: 78, color: '#3178c6', category: 'Language' },
   { name: 'SQL', icon: '⛁', level: 65, color: '#336791', category: 'Language' },
   // Frontend
@@ -20,7 +21,7 @@ const SKILLS = [
   // Backend
 //  { name: 'Node.js', icon: '⬡', level: 60, color: '#68a063', category: 'Backend' },
 //   { name: 'Spring Boot', icon: '🌱', level: 60, color: '#6db33f', category: 'Backend' },
-  { name: 'Laravel', icon: '🔴', level: 70, color: '#6db33f', category: 'Backend' },
+  { name: 'Laravel', icon: '🔴', level: 70, color: '#ff2d20', category: 'Backend' },
   //{ name: 'FastAPI', icon: '⚡', level: 72, color: '#009688', category: 'Backend' },
   // DevOps
   //{ name: 'Docker', icon: '🐳', level: 75, color: '#2496ed', category: 'DevOps' },
